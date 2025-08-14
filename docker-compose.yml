@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  admin-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mystreamingapp_admin
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
+    restart: unless-stopped
+    depends_on:
+      - api
+    networks:
+      - mystreamingapp_network
+
+networks:
+  mystreamingapp_network:
+    external: true
